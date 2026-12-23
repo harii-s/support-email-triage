@@ -15,6 +15,9 @@ Output: category, priority, title, summary, extracted fields, confidence.
 
 ## Rules
 - Never edit labels to make an eval pass.
+- Golden set is the eval answer key: only `subject` and `body` may be sent to the model.
+- Never use golden emails as prompt examples.
+- Change labels only with the user's approval.
 - Terse answers.
 - Ask before consequential changes.
 - Secrets in user-secrets only.
