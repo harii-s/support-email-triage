@@ -41,6 +41,16 @@ if (config["Run:DryRun"] is "true" or "True")
     return;
 }
 
+// Resolve the results folder before any model call, so a bad setting fails before tokens are spent.
+var repoRoot = FindRepoRoot();
+var configuredDir = config["Run:ResultsDir"];
+if (string.IsNullOrWhiteSpace(configuredDir) && repoRoot is null)
+    throw new InvalidOperationException("Cannot find SupportTriage.slnx above the app folder. Set Run:ResultsDir.");
+var resultsDir = string.IsNullOrWhiteSpace(configuredDir)
+    ? Path.Combine(repoRoot!, "results")
+    : Path.GetFullPath(configuredDir, repoRoot ?? AppContext.BaseDirectory);
+Directory.CreateDirectory(resultsDir);
+
 using var client = ChatClientFactory.Create(config);
 var triager = new Triager(client, rubric, rateLimit);
 
@@ -71,7 +81,7 @@ var output = new ResultsFile(
     rubric.RubricVersion,
     DateTimeOffset.UtcNow,
     rows);
-var resultsPath = Path.Combine(AppContext.BaseDirectory, $"results-{DateTime.Now:yyyyMMdd-HHmmss}.json");
+var resultsPath = Path.Combine(resultsDir, $"results-{DateTime.Now:yyyyMMdd-HHmmss}.json");
 File.WriteAllText(resultsPath, JsonSerializer.Serialize(output, json));
 
 var ok = rows.Count(r => r.Result is not null);
@@ -79,6 +89,15 @@ Console.WriteLine();
 Console.WriteLine($"Ran {rows.Count}: {ok} ok, {rows.Count - ok} failed.");
 Console.WriteLine($"Tokens: {rows.Sum(r => r.InputTokens)} in, {rows.Sum(r => r.OutputTokens)} out. Avg latency: {(rows.Count == 0 ? 0 : (long)rows.Average(r => r.LatencyMs))} ms.");
 Console.WriteLine($"Results: {resultsPath}");
+
+// Walks up from the app folder to the folder holding SupportTriage.slnx. Null if not found.
+static string? FindRepoRoot()
+{
+    for (var dir = new DirectoryInfo(AppContext.BaseDirectory); dir is not null; dir = dir.Parent)
+        if (File.Exists(Path.Combine(dir.FullName, "SupportTriage.slnx")))
+            return dir.FullName;
+    return null;
+}
 
 record GoldenEmail(string Id, string Subject, string Body);
 record GoldenFile(List<GoldenEmail> Emails);
