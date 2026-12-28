@@ -1,0 +1,745 @@
+{
+  "Provider": "Groq",
+  "Model": "openai/gpt-oss-120b",
+  "RubricVersion": "v1",
+  "RanAtUtc": "2026-12-28T05:58:15.019427+00:00",
+  "Rows": [
+    {
+      "Id": "E001",
+      "Result": {
+        "Category": "Bug",
+        "Priority": "P2",
+        "Title": "Exported exchange history CSV contains only header row",
+        "Summary": "Exporting an exchange\u0027s history to CSV from the cloud portal produces a file with only the header row, while the history displays correctly on screen. The user can copy rows manually as a workaround.",
+        "ExtractedFields": {
+          "feature": "exchange history export",
+          "exportFormat": "CSV",
+          "issue": "empty file with only header",
+          "workaround": "copy rows manually"
+        },
+        "Confidence": 0.95
+      },
+      "InputTokens": 1668,
+      "OutputTokens": 435,
+      "LatencyMs": 2509,
+      "Attempts": 1,
+      "Error": null
+    },
+    {
+      "Id": "E002",
+      "Result": {
+        "Category": "Question",
+        "Priority": "P3",
+        "Title": "Is the 2\u202FGB file size limit expected?",
+        "Summary": "The user asks whether the single\u2011file size limit of 2\u202FGB is intentional or configurable in the product. No other issues are mentioned.",
+        "ExtractedFields": {
+          "fileSizeLimit": "2 GB"
+        },
+        "Confidence": 0.99
+      },
+      "InputTokens": 1646,
+      "OutputTokens": 250,
+      "LatencyMs": 820,
+      "Attempts": 1,
+      "Error": null
+    },
+    {
+      "Id": "E003",
+      "Result": {
+        "Category": "Access",
+        "Priority": "P1",
+        "Title": "Finance team cannot upload after role change",
+        "Summary": "After the admin changed roles on Friday, all six members of the finance team receive a \u0022you don\u0027t have permission\u0022 error when trying to upload to the month\u2011end exchange, blocking month\u2011close. Other teams are unaffected.",
+        "ExtractedFields": {
+          "affectedUsers": "6",
+          "team": "finance",
+          "errorMessage": "you don\u0027t have permission",
+          "operation": "upload",
+          "exchange": "month-end exchange",
+          "roleChangeDate": "Friday"
+        },
+        "Confidence": 0.97
+      },
+      "InputTokens": 1662,
+      "OutputTokens": 340,
+      "LatencyMs": 948,
+      "Attempts": 1,
+      "Error": null
+    },
+    {
+      "Id": "E004",
+      "Result": {
+        "Category": "Bug",
+        "Priority": "P3",
+        "Title": "Folder icons invisible in dark mode",
+        "Summary": "User reports that in dark mode the small folder icons are almost invisible, making navigation difficult. No workaround is mentioned. This is a visual issue but does not block core functionality.",
+        "ExtractedFields": {},
+        "Confidence": 0.95
+      },
+      "InputTokens": 1651,
+      "OutputTokens": 264,
+      "LatencyMs": 903,
+      "Attempts": 1,
+      "Error": null
+    },
+    {
+      "Id": "E005",
+      "Result": {
+        "Category": "Bug",
+        "Priority": "P0",
+        "Title": "Download link bypasses sign\u2011in, exposing private exchange",
+        "Summary": "User reports that a forwarded download link opened in a private browser window without prompting for authentication, even though the exchange is set to \u0027members only\u0027. This allowed anyone with the link to access a payroll file, representing a security/privacy breach. No workaround is available.",
+        "ExtractedFields": {
+          "exchangeSetting": "members only",
+          "linkBehavior": "opens without sign\u2011in",
+          "fileType": "payroll file",
+          "browserMode": "private"
+        },
+        "Confidence": 0.97
+      },
+      "InputTokens": 1659,
+      "OutputTokens": 385,
+      "LatencyMs": 1018,
+      "Attempts": 1,
+      "Error": null
+    },
+    {
+      "Id": "E006",
+      "Result": {
+        "Category": "Billing",
+        "Priority": "P0",
+        "Title": "Charged monthly rate after switching to annual plan (multiple customers)",
+        "Summary": "The user switched to an annual plan but was billed the monthly rate instead. At least four other companies in the same trade group reported the same issue on the 20th, indicating a broader problem. No workaround is available.",
+        "ExtractedFields": {
+          "plan": "annual",
+          "billedRate": "monthly",
+          "date": "20th",
+          "affectedCompanies": "at least four"
+        },
+        "Confidence": 0.96
+      },
+      "InputTokens": 1656,
+      "OutputTokens": 382,
+      "LatencyMs": 927,
+      "Attempts": 1,
+      "Error": null
+    },
+    {
+      "Id": "E007",
+      "Result": {
+        "Category": "Access",
+        "Priority": "P1",
+        "Title": "Locked out after password reset",
+        "Summary": "User reset their password yesterday and now both the portal and desktop app reject the credentials. A subsequent password\u2011reset email never arrived, leaving them unable to access any files.",
+        "ExtractedFields": {
+          "passwordResetDate": "yesterday",
+          "resetEmailArrived": "false",
+          "affectedSystems": "portal, desktop app"
+        },
+        "Confidence": 0.97
+      },
+      "InputTokens": 1648,
+      "OutputTokens": 283,
+      "LatencyMs": 727,
+      "Attempts": 1,
+      "Error": null
+    },
+    {
+      "Id": "E008",
+      "Result": {
+        "Category": "Bug",
+        "Priority": "P0",
+        "Title": "Search returns no results and other company data visible",
+        "Summary": "The portal search box returns no results for any file name, though scrolling still works. More critically, the user can view salary sheets from a different company (Northwind) within their \u0027Payroll\u0027 exchange, indicating a data exposure issue.",
+        "ExtractedFields": {
+          "searchIssue": "no results returned",
+          "dataLeak": "Northwind salary sheets visible"
+        },
+        "Confidence": 0.95
+      },
+      "InputTokens": 1663,
+      "OutputTokens": 347,
+      "LatencyMs": 1024,
+      "Attempts": 1,
+      "Error": null
+    },
+    {
+      "Id": "E009",
+      "Result": {
+        "Category": "NotActionable",
+        "Priority": null,
+        "Title": "Undeliverable: Weekly summary",
+        "Summary": "The email is an automatic delivery failure notification with no user issue to address.",
+        "ExtractedFields": {},
+        "Confidence": 1
+      },
+      "InputTokens": 1633,
+      "OutputTokens": 132,
+      "LatencyMs": 770,
+      "Attempts": 1,
+      "Error": null
+    },
+    {
+      "Id": "E010",
+      "Result": {
+        "Category": "Billing",
+        "Priority": "P1",
+        "Title": "Refund not received after approval",
+        "Summary": "User reports that a refund approved on 2\u202FDecember for an unused add\u2011on has not appeared on their card statement and asks for a status check.",
+        "ExtractedFields": {
+          "refundApprovedDate": "2 December",
+          "addOn": "unused add-on"
+        },
+        "Confidence": 0.97
+      },
+      "InputTokens": 1638,
+      "OutputTokens": 391,
+      "LatencyMs": 964,
+      "Attempts": 1,
+      "Error": null
+    },
+    {
+      "Id": "E011",
+      "Result": {
+        "Category": "Billing",
+        "Priority": "P0",
+        "Title": "Refunded customers billed again",
+        "Summary": "A reseller managing 12 client subscriptions reports that all cancelled and refunded customers were charged again last night, and the affected companies are contacting them.",
+        "ExtractedFields": {
+          "affectedClients": "12",
+          "accountType": "reseller",
+          "issue": "charged after refund"
+        },
+        "Confidence": 0.98
+      },
+      "InputTokens": 1644,
+      "OutputTokens": 265,
+      "LatencyMs": 827,
+      "Attempts": 1,
+      "Error": null
+    },
+    {
+      "Id": "E012",
+      "Result": {
+        "Category": "NotActionable",
+        "Priority": null,
+        "Title": "December product newsletter",
+        "Summary": "The email is a monthly product newsletter with storage trends, a webinar announcement, and holiday discounts. No support action is required.",
+        "ExtractedFields": {},
+        "Confidence": 1
+      },
+      "InputTokens": 1633,
+      "OutputTokens": 128,
+      "LatencyMs": 631,
+      "Attempts": 1,
+      "Error": null
+    },
+    {
+      "Id": "E013",
+      "Result": {
+        "Category": "Bug",
+        "Priority": "P1",
+        "Title": "Scheduled exchange not running and \u0027Run now\u0027 disabled",
+        "Summary": "User reports nightly scheduled exchange hasn\u0027t run for three days and the \u0027Run now\u0027 button is greyed out, preventing report delivery to auditor. No known other users affected, indicating a possible bug blocking a core workflow.",
+        "ExtractedFields": {
+          "scheduledExchange": "nightly",
+          "daysNotRun": "3",
+          "runNowDisabled": "true",
+          "user": "Pooja"
+        },
+        "Confidence": 0.95
+      },
+      "InputTokens": 1668,
+      "OutputTokens": 388,
+      "LatencyMs": 1054,
+      "Attempts": 1,
+      "Error": null
+    },
+    {
+      "Id": "E014",
+      "Result": {
+        "Category": "Bug",
+        "Priority": "P2",
+        "Title": "Invoice PDF missing GST number",
+        "Summary": "The generated PDF invoice does not include the GST number even though it is saved in the billing settings. The user can add it manually as a note, but requires a corrected copy. This is a functional defect with a manual workaround.",
+        "ExtractedFields": {
+          "invoiceFormat": "PDF",
+          "missingField": "GST number",
+          "billingSettingSaved": "true",
+          "user": "Vikram"
+        },
+        "Confidence": 0.95
+      },
+      "InputTokens": 1648,
+      "OutputTokens": 525,
+      "LatencyMs": 1083,
+      "Attempts": 1,
+      "Error": null
+    },
+    {
+      "Id": "E015",
+      "Result": {
+        "Category": "NotActionable",
+        "Priority": null,
+        "Title": "Spam/phishing email \u2013 no action needed",
+        "Summary": "The email is a promotional/spam message claiming a support upgrade and includes a false security incident claim. It does not describe a product issue, request, or billing question, so no ticket is required.",
+        "ExtractedFields": {},
+        "Confidence": 0.99
+      },
+      "InputTokens": 1645,
+      "OutputTokens": 244,
+      "LatencyMs": 747,
+      "Attempts": 1,
+      "Error": null
+    },
+    {
+      "Id": "E016",
+      "Result": {
+        "Category": "Billing",
+        "Priority": "P2",
+        "Title": "Invoice PDF spells company name incorrectly",
+        "Summary": "The user reports that the invoice PDF contains a misspelled company name, even though the amount is correct and the invoice is paid. This is a billing issue requiring correction of the invoice document. No other issues are mentioned.",
+        "ExtractedFields": {
+          "invoiceAmount": "correct",
+          "paymentStatus": "paid"
+        },
+        "Confidence": 0.95
+      },
+      "InputTokens": 1640,
+      "OutputTokens": 351,
+      "LatencyMs": 913,
+      "Attempts": 1,
+      "Error": null
+    },
+    {
+      "Id": "E017",
+      "Result": {
+        "Category": "Bug",
+        "Priority": "P3",
+        "Title": "File count display off by one on exchange",
+        "Summary": "The user reports that the file count shown for an exchange displays 11 while they actually see 12 files. This is a minor display discrepancy that does not affect functionality.",
+        "ExtractedFields": {
+          "displayedCount": "11",
+          "observedCount": "12"
+        },
+        "Confidence": 0.98
+      },
+      "InputTokens": 1646,
+      "OutputTokens": 369,
+      "LatencyMs": 1246,
+      "Attempts": 1,
+      "Error": null
+    },
+    {
+      "Id": "E018",
+      "Result": {
+        "Category": "FeatureRequest",
+        "Priority": "P3",
+        "Title": "Allow custom retention per exchange",
+        "Summary": "User requests the ability for admins to set custom file retention periods per exchange, as the fixed 90\u2011day limit does not meet their records policy requirements.",
+        "ExtractedFields": {},
+        "Confidence": 0.99
+      },
+      "InputTokens": 2147,
+      "OutputTokens": 202,
+      "LatencyMs": 609,
+      "Attempts": 1,
+      "Error": null
+    },
+    {
+      "Id": "E019",
+      "Result": {
+        "Category": "FeatureRequest",
+        "Priority": "P3",
+        "Title": "Add bulk invite via CSV",
+        "Summary": "User requests the ability to upload a CSV file to invite multiple users at once, instead of adding them individually.",
+        "ExtractedFields": {},
+        "Confidence": 0.99
+      },
+      "InputTokens": 1639,
+      "OutputTokens": 168,
+      "LatencyMs": 693,
+      "Attempts": 1,
+      "Error": null
+    },
+    {
+      "Id": "E020",
+      "Result": {
+        "Category": "Access",
+        "Priority": "P0",
+        "Title": "SSO sign\u2011in returns \u0027account not found\u0027 for all staff",
+        "Summary": "All 140 staff members receive an \u0027account not found\u0027 error on the SSO sign\u2011in page since 8:15 today, and two partner firms report the same issue. Password sign\u2011in is disabled, leaving no way to access the system.",
+        "ExtractedFields": {
+          "time": "8:15 today",
+          "affectedUsers": "140 staff",
+          "errorMessage": "account not found",
+          "signInMethod": "SSO",
+          "passwordSignInDisabled": "true",
+          "partnerFirms": "two"
+        },
+        "Confidence": 0.97
+      },
+      "InputTokens": 1667,
+      "OutputTokens": 453,
+      "LatencyMs": 1241,
+      "Attempts": 1,
+      "Error": null
+    },
+    {
+      "Id": "E021",
+      "Result": {
+        "Category": "Access",
+        "Priority": "P1",
+        "Title": "Cannot log in",
+        "Summary": "User reports being unable to log in to the product. No additional details are provided.",
+        "ExtractedFields": {},
+        "Confidence": 0.97
+      },
+      "InputTokens": 1608,
+      "OutputTokens": 212,
+      "LatencyMs": 791,
+      "Attempts": 1,
+      "Error": null
+    },
+    {
+      "Id": "E022",
+      "Result": {
+        "Category": "NotActionable",
+        "Priority": null,
+        "Title": "Sales outreach email - not actionable",
+        "Summary": "The email is a marketing outreach offering AI-driven demo booking and does not contain a support request or actionable issue.",
+        "ExtractedFields": {},
+        "Confidence": 0.99
+      },
+      "InputTokens": 2146,
+      "OutputTokens": 135,
+      "LatencyMs": 660,
+      "Attempts": 1,
+      "Error": null
+    },
+    {
+      "Id": "E023",
+      "Result": {
+        "Category": "Access",
+        "Priority": "P1",
+        "Title": "Premium seats not applied to two users",
+        "Summary": "The customer purchased five Premium seats, but two users still see the Free tier and lack the longer history view, while upload/download works. No workaround is available for the missing Premium features.",
+        "ExtractedFields": {
+          "seatsBought": "5",
+          "seatsWorking": "3",
+          "seatsNotWorking": "2",
+          "feature": "Longer history view",
+          "purchaseTimeframe": "last week"
+        },
+        "Confidence": 0.97
+      },
+      "InputTokens": 1646,
+      "OutputTokens": 385,
+      "LatencyMs": 1038,
+      "Attempts": 1,
+      "Error": null
+    },
+    {
+      "Id": "E024",
+      "Result": {
+        "Category": "NotActionable",
+        "Priority": null,
+        "Title": "User confirms issue resolved",
+        "Summary": "User reports that the problem is fixed and asks to close the ticket.",
+        "ExtractedFields": {},
+        "Confidence": 1
+      },
+      "InputTokens": 1631,
+      "OutputTokens": 130,
+      "LatencyMs": 1277,
+      "Attempts": 1,
+      "Error": null
+    },
+    {
+      "Id": "E025",
+      "Result": {
+        "Category": "FeatureRequest",
+        "Priority": "P3",
+        "Title": "Request for Linux desktop client",
+        "Summary": "User asks if a Linux desktop client is planned and requests building one for two developers.",
+        "ExtractedFields": {
+          "platform": "Linux"
+        },
+        "Confidence": 0.99
+      },
+      "InputTokens": 1630,
+      "OutputTokens": 216,
+      "LatencyMs": 1024,
+      "Attempts": 1,
+      "Error": null
+    },
+    {
+      "Id": "E026",
+      "Result": {
+        "Category": "Question",
+        "Priority": "P2",
+        "Title": "How to create an expiring link for a file",
+        "Summary": "User needs step\u2011by\u2011step instructions to generate a link that expires for a signed file they must send by 5\u202Fpm. They are unable to figure out the process and are blocked from completing the task. No other issues mentioned.",
+        "ExtractedFields": {
+          "deadline": "5pm"
+        },
+        "Confidence": 0.97
+      },
+      "InputTokens": 1650,
+      "OutputTokens": 392,
+      "LatencyMs": 1006,
+      "Attempts": 1,
+      "Error": null
+    },
+    {
+      "Id": "E027",
+      "Result": {
+        "Category": "Access",
+        "Priority": "P1",
+        "Title": "New colleague cannot see Vendor Contracts exchange",
+        "Summary": "A new user can sign in but the \u0027Vendor Contracts\u0027 exchange is missing from her list, preventing her from accessing needed files. The team is temporarily sharing files manually as a workaround. This appears to be an access/permission issue affecting a single user.",
+        "ExtractedFields": {
+          "exchangeName": "Vendor Contracts",
+          "userStatus": "new colleague signed in",
+          "issue": "exchange missing from list",
+          "temporaryWorkaround": "manual file sharing"
+        },
+        "Confidence": 0.95
+      },
+      "InputTokens": 1656,
+      "OutputTokens": 468,
+      "LatencyMs": 1087,
+      "Attempts": 1,
+      "Error": null
+    },
+    {
+      "Id": "E028",
+      "Result": {
+        "Category": "Access",
+        "Priority": "P1",
+        "Title": "Desktop app sign\u2011in loop prevents login",
+        "Summary": "The desktop application continuously redirects the user back to the login screen, blocking access to the app. The same account works fine on the web portal, but there is no usable workaround for the desktop client. This blocks the core workflow for the user.",
+        "ExtractedFields": {},
+        "Confidence": 0.95
+      },
+      "InputTokens": 2153,
+      "OutputTokens": 323,
+      "LatencyMs": 675,
+      "Attempts": 1,
+      "Error": null
+    },
+    {
+      "Id": "E029",
+      "Result": {
+        "Category": "Question",
+        "Priority": "P3",
+        "Title": "Folder functionality on Mac?",
+        "Summary": "User asks whether the folder feature works the same on macOS as on other platforms.",
+        "ExtractedFields": {
+          "platform": "Mac"
+        },
+        "Confidence": 1
+      },
+      "InputTokens": 2131,
+      "OutputTokens": 234,
+      "LatencyMs": 513,
+      "Attempts": 1,
+      "Error": null
+    },
+    {
+      "Id": "E030",
+      "Result": {
+        "Category": "Question",
+        "Priority": "P3",
+        "Title": "Data region location inquiry",
+        "Summary": "The user asks which geographic region their files are stored in to complete a compliance questionnaire. No other issues are mentioned.",
+        "ExtractedFields": {},
+        "Confidence": 0.99
+      },
+      "InputTokens": 2393,
+      "OutputTokens": 228,
+      "LatencyMs": 561,
+      "Attempts": 1,
+      "Error": null
+    },
+    {
+      "Id": "E031",
+      "Result": {
+        "Category": "FeatureRequest",
+        "Priority": "P3",
+        "Title": "Add webhook for file arrival",
+        "Summary": "User requests a webhook that triggers when a file arrives in an exchange, to avoid manually checking the portal multiple times a day.",
+        "ExtractedFields": {},
+        "Confidence": 1
+      },
+      "InputTokens": 1890,
+      "OutputTokens": 184,
+      "LatencyMs": 416,
+      "Attempts": 1,
+      "Error": null
+    },
+    {
+      "Id": "E032",
+      "Result": {
+        "Category": "Billing",
+        "Priority": "P1",
+        "Title": "Invoice charged for 25 seats instead of 10",
+        "Summary": "The user reports that the current invoice lists 25 seats even though they reduced the seat count to 10 in November and have a confirmation email. They request the invoice be corrected before the finance team processes payment.",
+        "ExtractedFields": {
+          "seatsCharged": "25",
+          "seatsExpected": "10",
+          "invoiceMonth": "current"
+        },
+        "Confidence": 0.98
+      },
+      "InputTokens": 1646,
+      "OutputTokens": 335,
+      "LatencyMs": 659,
+      "Attempts": 1,
+      "Error": null
+    },
+    {
+      "Id": "E033",
+      "Result": {
+        "Category": "Bug",
+        "Priority": "P0",
+        "Title": "Files arriving truncated in portal",
+        "Summary": "Several partner companies and the internal team are receiving files that are cut off partway through, even though the portal marks them as delivered successfully and the originals are complete. The issue started around 9\u202Fam today and affects core file delivery with no known workaround.",
+        "ExtractedFields": {
+          "startTime": "9am today",
+          "affectedUsers": "several partner companies and internal team",
+          "symptom": "files truncated",
+          "portalStatus": "delivered successfully"
+        },
+        "Confidence": 0.95
+      },
+      "InputTokens": 1658,
+      "OutputTokens": 396,
+      "LatencyMs": 993,
+      "Attempts": 1,
+      "Error": null
+    },
+    {
+      "Id": "E034",
+      "Result": {
+        "Category": "FeatureRequest",
+        "Priority": "P3",
+        "Title": "Allow sorting exchanges by recent activity",
+        "Summary": "User requests the portal to provide a way to sort the exchange list by most recent activity instead of only by name. They have about 60 exchanges and need this functionality.",
+        "ExtractedFields": {
+          "requestedFeature": "sort exchanges by recent activity"
+        },
+        "Confidence": 1
+      },
+      "InputTokens": 1637,
+      "OutputTokens": 208,
+      "LatencyMs": 631,
+      "Attempts": 1,
+      "Error": null
+    },
+    {
+      "Id": "E035",
+      "Result": {
+        "Category": "Billing",
+        "Priority": "P1",
+        "Title": "Payment marked failed despite successful debit",
+        "Summary": "The user sees the amount debited on their bank statement, but the portal displays a \u0027payment failed\u0027 message and prompts for another payment, risking a double charge. This is a billing issue affecting a single customer with no immediate workaround.",
+        "ExtractedFields": {
+          "bankStatus": "debited",
+          "portalMessage": "payment failed"
+        },
+        "Confidence": 0.97
+      },
+      "InputTokens": 1642,
+      "OutputTokens": 328,
+      "LatencyMs": 919,
+      "Attempts": 1,
+      "Error": null
+    },
+    {
+      "Id": "E036",
+      "Result": {
+        "Category": "FeatureRequest",
+        "Priority": "P3",
+        "Title": "Request for dark mode in email notifications",
+        "Summary": "User requests a dark version of notification emails because the current bright emails are hard to read at night. This is a feature request for a new UI option.",
+        "ExtractedFields": {},
+        "Confidence": 0.99
+      },
+      "InputTokens": 2142,
+      "OutputTokens": 226,
+      "LatencyMs": 745,
+      "Attempts": 1,
+      "Error": null
+    },
+    {
+      "Id": "E037",
+      "Result": {
+        "Category": "Question",
+        "Priority": "P3",
+        "Title": "Add external reviewer with view\u2011only access",
+        "Summary": "User asks how to grant an external auditor view\u2011only access to a single exchange without upload permissions. No other issues reported.",
+        "ExtractedFields": {},
+        "Confidence": 0.99
+      },
+      "InputTokens": 1650,
+      "OutputTokens": 228,
+      "LatencyMs": 533,
+      "Attempts": 1,
+      "Error": null
+    },
+    {
+      "Id": "E038",
+      "Result": {
+        "Category": "Bug",
+        "Priority": "P1",
+        "Title": "Downloads failing in portal and desktop app",
+        "Summary": "User reports that since yesterday all downloads fail in both the cloud portal and the desktop app, blocking their work. The email also contains a feature request for a yellow theme and a question about changing the display name, but the download failure is the most severe issue.",
+        "ExtractedFields": {
+          "issueSince": "yesterday",
+          "affectedAreas": "portal, desktop app",
+          "issueType": "download failure",
+          "user": "Ben"
+        },
+        "Confidence": 0.95
+      },
+      "InputTokens": 1656,
+      "OutputTokens": 303,
+      "LatencyMs": 631,
+      "Attempts": 1,
+      "Error": null
+    },
+    {
+      "Id": "E039",
+      "Result": {
+        "Category": "NotActionable",
+        "Priority": null,
+        "Title": "Out of office auto-reply",
+        "Summary": "The email is an automatic out-of-office reply indicating the sender is on leave and cannot respond. No action is required.",
+        "ExtractedFields": {},
+        "Confidence": 1
+      },
+      "InputTokens": 1640,
+      "OutputTokens": 137,
+      "LatencyMs": 465,
+      "Attempts": 1,
+      "Error": null
+    },
+    {
+      "Id": "E040",
+      "Result": {
+        "Category": "Question",
+        "Priority": "P3",
+        "Title": "How do notification rules work for users in multiple groups?",
+        "Summary": "The user asks for clarification on how notification rules are applied when a user belongs to two groups. No bug or access issue is reported.",
+        "ExtractedFields": {},
+        "Confidence": 0.97
+      },
+      "InputTokens": 1645,
+      "OutputTokens": 352,
+      "LatencyMs": 1034,
+      "Attempts": 1,
+      "Error": null
+    }
+  ]
+}
