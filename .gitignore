@@ -428,3 +428,6 @@ FodyWeavers.xsd
 # Triage run output (contains email text)
 results*.json
 !results/*.json
+
+# Eval response cache
+.eval-cache/

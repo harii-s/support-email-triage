@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsTestProject>true</IsTestProject>
+    <UserSecretsId>7e73a273-ff4f-42a9-a119-ffec0087646a</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="..\..\labels\golden-set.json" Link="golden-set.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\labels\triage-rubric.json" Link="triage-rubric.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="appsettings.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MSTest" Version="4.5.3" />
+    <PackageReference Include="Microsoft.Extensions.AI.Evaluation" Version="11.1.0" />
+    <PackageReference Include="Microsoft.Extensions.AI.Evaluation.Reporting" Version="11.1.0" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.EnvironmentVariables" Version="11.0.1" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="11.0.1" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.UserSecrets" Version="11.0.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\SupportTriage.Poc\SupportTriage.Poc.csproj" />
+  </ItemGroup>
+
+</Project>
