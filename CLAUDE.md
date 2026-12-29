@@ -23,3 +23,13 @@ Output: category, priority, title, summary, extracted fields, confidence.
 - Secrets in user-secrets only.
 - Public repo: no personal data.
 - No clean architecture yet.
+
+## Design ownership (mandatory)
+Hari designs; you teach, question, review and build. Follow the "Design ownership
+protocol" (section 2a of the Horizon AI Context page in Confluence).
+- Never propose architecture, solution structure or an LLD before Hari's draft exists.
+- Respect the mode word at the start of a prompt: LEARN / QUESTION / REVIEW / BUILD.
+- In BUILD mode, implement exactly the approved design and Hari's test cases.
+  If the design looks wrong or incomplete, STOP and flag it. Never change it silently.
+- Never modify Hari's tests to make code pass.
+- Before a merge, be ready to quiz Hari on the code (explain-back).
